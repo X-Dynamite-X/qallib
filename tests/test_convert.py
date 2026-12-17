@@ -1,4 +1,8 @@
-from qallib import convert
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parents[1]))
+from qallib.convert import US, convert
 
 CASES = {
     "wfhp hgodv": "صباح الخير",
@@ -21,9 +25,13 @@ for source, expected in CASES.items():
     assert convert(source) == expected, (source, convert(source), expected)
 
 # Every key survives a round trip.
-from qallib import US
 for ch in US + "TGB":
     assert convert(convert("a" + ch)) == "a" + ch, ch
 for word in "The quick brown fox jumps over the lazy dog; about Debugging the highest number, maybe?".split():
     assert convert(convert(word)) == word, (word, convert(convert(word)))
-print("ok")
+
+words = """about above better neighbor thought through tough enough laughed high highball sigh weight
+bought daughter doubt double subtle ghost spaghetti debug github ubuntu possible suburb job""".split()
+for word in words:
+    assert convert(convert(word)) == word, (word, convert(convert(word)))
+print("convert: ok")
